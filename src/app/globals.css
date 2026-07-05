@@ -37,24 +37,24 @@
 }
 
 :root {
-  --background: #090909;
+  --background: #070707;
   --foreground: #ffffff;
-  --card: #111111;
+  --card: #1a1a1a;
   --card-foreground: #ffffff;
-  --popover: #111111;
+  --popover: #1a1a1a;
   --popover-foreground: #ffffff;
-  --primary: #d4af37;
-  --primary-foreground: #090909;
-  --secondary: #111111;
+  --primary: #c9a34a;
+  --primary-foreground: #070707;
+  --secondary: #1a1a1a;
   --secondary-foreground: #ffffff;
   --muted: #1b1b1b;
   --muted-foreground: #a8a8a8;
-  --accent: #8c6a1d;
+  --accent: #9a7425;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
-  --border: #2a2a2a;
+  --border: #302717;
   --input: #2a2a2a;
-  --ring: #d4af37;
+  --ring: #c9a34a;
   --font-inter: "Inter", "Segoe UI", Arial, sans-serif;
   --font-playfair: Georgia, "Times New Roman", serif;
   --font-geist-mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
@@ -68,8 +68,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 28%),
-      linear-gradient(180deg, #050706 0%, #090909 42%, #050706 100%);
+      radial-gradient(circle at top left, rgba(201, 163, 74, 0.12), transparent 28%),
+      linear-gradient(180deg, #040404 0%, #070707 42%, #040404 100%);
   }
 
   html {
@@ -88,14 +88,81 @@
   }
 }
 
-@layer utilities {
-  .shadow-luxury {
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+.shadow-luxury {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 0 25px rgba(199, 154, 60, 0.25);
+}
+
+.bg-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gold-gradient {
+  background-image: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+}
+
+.gold-gradient-metallic {
+  background-image: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+}
+
+.gold-gradient-strip {
+  background-image: linear-gradient(90deg, #9a7425 0%, #bf953f 20%, #fcf6ba 50%, #bf953f 80%, #9a7425 100%);
+}
+
+.gold-text-gradient {
+  background-image: linear-gradient(135deg, #ffe39a 0%, #fcf6ba 25%, #c9a34a 50%, #fbf5b7 75%, #9a7425 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 180s linear infinite;
+}
+
+.antique-gold-frame {
+  position: relative;
+  border: 12px solid transparent;
+  border-image: linear-gradient(135deg, #bf953f 0%, #fcf6ba 20%, #b38728 50%, #fbf5b7 80%, #aa771c 100%) 12;
+  box-shadow:
+    0 0 0 1px #1c140a,
+    inset 0 0 20px rgba(0, 0, 0, 0.9),
+    0 25px 50px rgba(0, 0, 0, 0.85);
+  background: #080705;
+}
+
+.antique-gold-frame::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1.5px solid #fcf6ba;
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+.antique-gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #b38728;
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 10;
+}
+
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
   }
 
-  .bg-glass {
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+  100% {
+    transform: rotate(360deg);
   }
 }

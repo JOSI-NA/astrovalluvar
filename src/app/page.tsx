@@ -3,13 +3,10 @@ import {
   Baby,
   BadgeHelp,
   BriefcaseBusiness,
-  CalendarDays,
   ChartNoAxesCombined,
-  CheckCircle2,
   ChevronRight,
   Clock3,
   Compass,
-  Gem,
   Grid2X2,
   HandCoins,
   Heart,
@@ -17,7 +14,6 @@ import {
   HeartPulse,
   House,
   Languages,
-  Landmark,
   Leaf,
   Mail,
   MapPin,
@@ -113,16 +109,16 @@ function SectionHeading({
 
 function LogoMark() {
   return (
-    <a href="#hero" className="group flex items-center gap-3" aria-label={`${site.name} home`}>
-      <span className="grid size-12 shrink-0 place-items-center rounded-full border border-primary/70 bg-primary/10 shadow-[0_0_28px_rgba(212,175,55,0.18)]">
-        <Landmark className="size-6 text-primary" />
-      </span>
-      <span className="leading-none">
-        <span className="block font-heading text-xl font-semibold tracking-wide text-primary sm:text-2xl">VALLUVAR</span>
-        <span className="mt-1 block text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-primary/80">
-          Astrology Centre
-        </span>
-      </span>
+    <a href="#hero" className="group flex items-center" aria-label={`${site.name} home`}>
+      <div className="relative h-16 w-[180px] sm:w-[220px]">
+        <Image
+          src="/logo/VALLUVAR ASTROLOGY CENTER logo.webp"
+          alt="Valluvar Astrology Centre"
+          fill
+          sizes="(min-width: 640px) 220px, 180px"
+          className="object-contain object-left transition-transform duration-300 group-hover:scale-[1.01]"
+        />
+      </div>
     </a>
   );
 }
@@ -175,7 +171,7 @@ function VideoCard({ video }: { video: (typeof youtubeVideos)[number] }) {
       </div>
       <h3 className="mt-3 text-sm font-semibold leading-snug text-foreground">{video.title}</h3>
       <p className="mt-1 text-xs text-muted-foreground">
-        {video.views} • {video.age}
+        {video.views} - {video.age}
       </p>
     </a>
   );
@@ -185,35 +181,43 @@ export default function Home() {
   return (
     <main className="overflow-hidden bg-background">
       <Navbar>
-        <Container className="flex h-[74px] items-center justify-between border-b border-primary/25">
+        <Container className="flex h-[85px] items-center justify-between border-b border-[#bf953f]/35">
           <LogoMark />
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="text-sm font-medium text-white/78 transition hover:text-primary">
+              <a
+                key={item.href}
+                href={item.href}
+                className="relative py-2 text-[17px] font-semibold text-white transition-colors duration-300 hover:text-primary after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-gradient-to-r after:from-[#bf953f] after:to-[#fcf6ba] after:transition-all after:duration-300 hover:after:w-full"
+              >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="hidden rounded-[8px] border-primary/30 px-3 sm:inline-flex">
-              <Languages className="mr-2 size-4" />
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              className="hidden h-12 rounded-[4px] border-[#bf953f]/70 bg-black/20 px-4 text-[17px] font-semibold text-[#fcf6ba] transition-all hover:border-[#bf953f] hover:bg-[#bf953f]/10 sm:inline-flex"
+            >
+              <Languages className="mr-2 size-4 text-[#bf953f]" />
               EN
             </Button>
             <a
               href={site.phoneHref}
-              className="hidden inline-flex h-10 items-center justify-center rounded-[1rem] border border-primary/40 bg-transparent px-4 text-sm font-semibold tracking-wide text-primary transition-all duration-200 hover:bg-primary/10 sm:inline-flex"
+              className="hidden h-12 items-center justify-center rounded-[4px] border border-[#bf953f]/70 bg-black/20 px-5 text-[17px] font-semibold tracking-wide text-[#ffe39a] transition-all duration-300 hover:border-[#bf953f] hover:bg-[#bf953f]/10 md:inline-flex"
             >
-              <Phone className="mr-2 size-4" />
+              <Phone className="mr-2 size-4 text-[#bf953f]" />
               {site.phone}
             </a>
             <a
               href={site.whatsappHref}
-              className="inline-flex h-10 items-center justify-center rounded-[1rem] border border-transparent bg-[#25D366] px-4 text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:bg-[#1fb857]"
+              className="inline-flex h-12 items-center justify-center rounded-[4px] border border-[#25D366]/70 bg-black/20 px-4 text-[17px] font-semibold tracking-wide text-[#25d366] transition-all duration-300 hover:bg-[#25D366] hover:text-white"
             >
               <MessageCircle className="mr-2 size-4" />
               <span className="hidden sm:inline">WhatsApp</span>
             </a>
-            <Button variant="ghost" size="sm" className="rounded-[8px] px-3 lg:hidden" aria-label="Open menu">
+            <Button variant="ghost" size="sm" className="h-11 rounded-[4px] px-3 text-white lg:hidden" aria-label="Open menu">
               <Menu className="size-5" />
             </Button>
           </div>
@@ -221,74 +225,17 @@ export default function Home() {
       </Navbar>
 
       <HeroSection>
-        <section className="relative min-h-[calc(100svh-74px)] border-b border-primary/25 bg-[#020405]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(212,175,55,0.16),transparent_30%),radial-gradient(circle_at_75%_18%,rgba(163,93,20,0.18),transparent_26%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,#020405_0%,rgba(3,7,9,0.94)_38%,rgba(3,7,9,0.58)_68%,#020405_100%)]" />
-          <Container className="relative grid min-h-[calc(100svh-74px)] items-center gap-10 py-8 lg:grid-cols-[1.02fr_0.98fr] lg:py-0">
-            <AnimatedReveal className="z-10 max-w-2xl pt-6 lg:pt-0">
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                <Gem className="size-3.5" /> Premium Astrology Guidance
-              </p>
-              <h1 className="text-balance text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Personal Horoscope Guidance by{" "}
-                <span className="text-primary">Govi Ruthra Selva Swamy</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-white/82 sm:text-lg">
-                Accurate predictions, practical remedies, and personal consultation for marriage, career, business,
-                family, health, and finance.
-              </p>
-              <div className="mt-6 grid gap-3 text-sm text-white/88 sm:grid-cols-2">
-                {["25+ Years Experience", "5000+ Happy Clients", "100% Personal Consultation", "Tamil & English Consultation"].map(
-                  (item) => (
-                    <div key={item} className="flex items-center gap-3">
-                      <CheckCircle2 className="size-5 text-primary" />
-                      <span>{item}</span>
-                    </div>
-                  ),
-                )}
-              </div>
-              <div className="mt-8 grid gap-3 sm:flex">
-                <a href="#contact" className="inline-flex h-12 items-center justify-center rounded-[1rem] border border-transparent bg-primary px-6 text-base font-semibold tracking-wide text-primary-foreground shadow-[0_18px_42px_rgba(212,175,55,0.24)] transition-all duration-200 hover:bg-[#c8a12f]">
-                  <CalendarDays className="mr-2 size-5" />
-                  Book Appointment
-                </a>
-                <a href={site.whatsappHref} className="inline-flex h-12 items-center justify-center rounded-[1rem] border border-transparent bg-[#25D366] px-6 text-base font-semibold tracking-wide text-white transition-all duration-200 hover:bg-[#1fb857]">
-                  <MessageCircle className="mr-2 size-5" />
-                  WhatsApp Your Horoscope
-                </a>
-              </div>
-            </AnimatedReveal>
-
-            <AnimatedReveal delay={0.12} className="relative min-h-[520px] sm:min-h-[620px] lg:h-full">
-              <div className="absolute bottom-0 left-8 right-0 top-10 overflow-hidden rounded-t-[8px] border border-primary/25 bg-[#100b07] shadow-luxury sm:left-24 lg:left-20">
-                <Image
-                  src="/images/parambarai-jothidar.jpeg"
-                  alt="Traditional family astrologer portrait"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 40vw, 80vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,4,5,0.08),rgba(2,4,5,0.72))]" />
-              </div>
-              <div className="absolute bottom-0 left-0 h-[88%] w-[72%] max-w-[440px] overflow-hidden">
-                <Image
-                  src="/images/govi-ruthra-selva-swamy.jpeg"
-                  alt="Govi Ruthra Selva Swamy"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 34vw, 70vw"
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#020405] to-transparent" />
-              </div>
-              <div className="absolute bottom-6 right-0 hidden max-w-xs rounded-[8px] border border-primary/45 bg-[#16100a]/90 p-4 text-sm text-primary shadow-luxury sm:block">
-                <p className="font-heading text-lg text-primary">Traditional lineage, modern clarity</p>
-                <p className="mt-1 text-white/70">Personal guidance with trusted family knowledge.</p>
-              </div>
-            </AnimatedReveal>
-          </Container>
-        </section>
+        <div className="relative flex h-[560px] w-full items-center justify-center overflow-hidden bg-black sm:h-[700px] lg:h-[900px] xl:h-[920px]">
+          <Image
+            src="/images/home-hero-final.png"
+            alt="Valluvar Astrology Centre hero banner"
+            fill
+            loading="lazy"
+            sizes="100vw"
+            className="object-contain object-center"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent via-[#070707]/50 to-[#070707]" />
+        </div>
       </HeroSection>
 
       <section id="services" className="border-b border-primary/20 bg-[#070908] py-5">
@@ -426,7 +373,7 @@ export default function Home() {
       <FooterSection>
         <Container className="pb-6">
           <div className="flex flex-col gap-4 border-t border-primary/20 pt-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2024 {site.name}. All Rights Reserved.</p>
+            <p>Copyright 2024 {site.name}. All Rights Reserved.</p>
             <div className="flex gap-5">
               <a href="#" className="transition hover:text-primary">
                 Privacy Policy
